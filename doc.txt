@@ -1,0 +1,98 @@
+Student Management System API Documentation
+
+Base URL: http://localhost:5000/api
+
+Authentication: JWT (Bearer Token)
+Request & Response Format: JSON
+Database: MongoDB Atlas
+Language: TypeScript (Node.js + Express)
+
+Authentication
+All protected routes require JWT token in header:
+Authorization: Bearer <token>
+
+
+1. Login (Admin / Student)
+Endpoint: POST /users/login
+Request Body:
+{
+  "email": "admin@test.com",
+  "password": "123456"
+}
+Success Response:
+{
+  "success": true,
+  "message": "Login successful",
+  "data": {
+    "token": "jwt_token_here"
+  }
+}
+
+
+2. Admin - Create Student
+Endpoint: POST /users/register-student
+Headers: Authorization: Bearer <admin_token>
+Request Body:
+{
+  "name": "Safal",
+  "email": "safal@student.com",
+  "department": "Computer Science",
+  "password": "123456"
+}
+Success Response:
+{
+  "success": true,
+  "message": "Student created successfully"
+}
+
+
+3. Admin - Assign Task
+Endpoint: POST /tasks/assign
+Headers: Authorization: Bearer <admin_token>
+Request Body:
+{
+  "title": "Complete Node.js Assignment",
+  "studentId": "student_object_id",
+  "dueDate": "2026-02-15T23:59:00.000Z"
+}
+Success Response:
+{
+  "success": true,
+  "message": "Task assigned successfully"
+}
+
+4. Student - Get My Tasks
+Endpoint: GET /tasks/my-tasks
+Headers: Authorization: Bearer <student_token>
+Success Response:
+{
+  "success": true,
+  "data": [
+    {
+      "title": "Complete Node.js Assignment",
+      "dueDate": "2026-02-15T23:59:00.000Z",
+      "status": "pending"
+    }
+  ]
+}
+Task Status Rules
+pending  -> dueDate not passed
+overdue  -> dueDate passed & not completed
+completed -> marked completed by student
+
+
+5. Student - Mark Task Completed
+Endpoint: PATCH /tasks/complete/:taskId
+Headers: Authorization: Bearer <student_token>
+Success Response:
+{
+  "success": true,
+  "message": "Task marked as completed"
+}
+
+
+Standard Error Responses
+401 Unauthorized -> Token missing or invalid
+403 Forbidden -> Access denied (Admin only)
+404 Not Found -> Resource not found
+400 Bad Request -> Validation error
