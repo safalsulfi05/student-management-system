@@ -13,41 +13,29 @@ Authorization: Bearer <token>
 
 
 1. Login (Admin / Student)
-Endpoint: POST /users/login
+Endpoint: POST /v1/users/login
 Request Body:
 {
   "email": "admin@test.com",
   "password": "123456"
 }
-Success Response:
-{
-  "success": true,
-  "message": "Login successful",
-  "data": {
-    "token": "jwt_token_here"
-  }
-}
 
 
 2. Admin - Create Student
-Endpoint: POST /users/register-student
+Endpoint: POST /v1/users/register
 Headers: Authorization: Bearer <admin_token>
 Request Body:
 {
   "name": "Safal",
   "email": "safal@student.com",
   "department": "Computer Science",
-  "password": "123456"
-}
-Success Response:
-{
-  "success": true,
-  "message": "Student created successfully"
+  "password": "123456",
+  "role":"student"
 }
 
 
 3. Admin - Assign Task
-Endpoint: POST /tasks/assign
+Endpoint: POST /v1/tasks/assign
 Headers: Authorization: Bearer <admin_token>
 Request Body:
 {
@@ -55,41 +43,14 @@ Request Body:
   "studentId": "student_object_id",
   "dueDate": "2026-02-15T23:59:00.000Z"
 }
-Success Response:
-{
-  "success": true,
-  "message": "Task assigned successfully"
-}
 
 4. Student - Get My Tasks
-Endpoint: GET /tasks/my-tasks
+Endpoint: GET /v1/tasks/my-tasks
 Headers: Authorization: Bearer <student_token>
-Success Response:
-{
-  "success": true,
-  "data": [
-    {
-      "title": "Complete Node.js Assignment",
-      "dueDate": "2026-02-15T23:59:00.000Z",
-      "status": "pending"
-    }
-  ]
-}
-Task Status Rules
-pending  -> dueDate not passed
-overdue  -> dueDate passed & not completed
-completed -> marked completed by student
-
 
 5. Student - Mark Task Completed
-Endpoint: PATCH /tasks/complete/:taskId
+Endpoint: PATCH /v1/tasks/complete/:taskId
 Headers: Authorization: Bearer <student_token>
-Success Response:
-{
-  "success": true,
-  "message": "Task marked as completed"
-}
-
 
 Standard Error Responses
 401 Unauthorized -> Token missing or invalid
